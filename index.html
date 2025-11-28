@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Fahri Portfolio - Cyber Intruder</title>
+
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+<style>
+:root {
+    --neon-green: #00FF41;
+    --neon-cyan: #00FFFF;
+    --dark-bg: #030303;
+    --light-bg: #0A0A0A;
+    --text-color: #00FF41;
+}
+
+body {
+    font-family: monospace, "Inconsolata", sans-serif;
+    background-color: var(--dark-bg);
+    color: var(--text-color);
+    scroll-behavior: smooth;
+    position: relative;
+}
+
+/* Background Grid */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    background-image:
+        linear-gradient(rgba(0,255,65,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,255,65,0.05) 1px, transparent 1px);
+    background-size: 5px 5px;
+    z-index: -1;
+}
+
+.neon-glow-text {
+    text-shadow: 0 0 4px rgba(0,255,65,0.6), 0 0 10px rgba(0,255,65,0.3);
+}
+
+.gradient-text {
+    background-image: linear-gradient(to right, var(--neon-green), var(--neon-cyan));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 5px var(--neon-green);
+}
+
+/* Typing Cursor */
+.typing-text::after {
+    content: "█";
+    margin-left: 4px;
+    animation: blink-caret 0.75s infinite;
+}
+@keyframes blink-caret {
+    0%, 50%, 100% { opacity: 1; }
+    25%, 75% { opacity: 0; }
+}
+
+/* Card Glow */
+.box-glow {
+    box-shadow: 0 0 10px rgba(0,255,65,0.5), inset 0 0 5px rgba(0,255,65,0.3);
+    border: 1px solid var(--neon-green);
+    transition: .3s;
+}
+.box-glow:hover {
+    box-shadow: 0 0 20px rgba(0,255,65,0.8), inset 0 0 10px rgba(0,255,65,0.5);
+}
+
+/* Navbar */
+.navbar-hacker {
+    border-bottom: 3px solid var(--neon-green);
+    background-color: var(--light-bg);
+}
+.navbar-hacker .menu-item:hover {
+    background-color: var(--neon-green);
+    color: var(--dark-bg);
+}
+
+/* Scroll Animation */
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-50px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.animate-on-scroll.is-visible {
+    animation: fadeInDown 0.6s ease-out forwards;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav class="sticky top-0 z-20 navbar-hacker">
+<div class="container mx-auto px-4 flex justify-between items-center py-4 max-w-7xl">
+    <div class="text-3xl font-extrabold neon-glow-text">
+        FAHRI_<span class="text-[var(--neon-cyan)]">SYS</span>
+    </div>
+    <ul class="flex space-x-4">
+        <li><a href="#home" class="menu-item neon-glow-text">HOME</a></li>
+        <li><a href="#about" class="menu-item neon-glow-text">ABOUT</a></li>
+        <li><a href="#layanan" class="menu-item neon-glow-text">SERVICES</a></li>
+        <li><a href="#work" class="menu-item neon-glow-text">PORTFOLIO</a></li>
+        <li><a href="#contact" class="btn-main px-3 py-1 bg-[var(--neon-green)] text-black">CONTACT</a></li>
+    </ul>
+</div>
+</nav>
+
+<!-- HERO SECTION -->
+<section id="home" class="py-16 min-h-screen flex items-center justify-center">
+<div class="container mx-auto flex flex-col md:flex-row items-center gap-12 max-w-7xl">
+
+    <!-- Text -->
+    <div class="md:w-1/2 text-center md:text-left">
+        <p class="text-xl text-[var(--neon-cyan)] mb-3 neon-glow-text animate-on-scroll">
+            :: SCANNING CREDENTIALS ::
+        </p>
+
+        <h1 class="text-5xl font-extrabold mb-4 animate-on-scroll">
+            SYSTEM_USER <br/>
+            <span class="gradient-text">FAHRI ABDURRAHMAN</span>
+        </h1>
+
+        <h2 class="typing-text text-2xl mb-6 neon-glow-text"></h2>
+
+        <p class="text-gray-300 mb-8 border-l-4 border-[var(--neon-green)] pl-4">
+            [ ようこそ ]: 私は最強のファフリ・アブドラフマンです
+        </p>
+
+        <div class="flex space-x-4 justify-center md:justify-start">
+            <a href="#" class="px-4 py-2 bg-[var(--neon-green)] text-black shadow-lg hover:bg-[var(--neon-cyan)]">
+                <i class="fa-solid fa-file-code mr-2"></i>DOWNLOAD_SPEC
+            </a>
+            <a href="#contact" class="px-4 py-2 border border-[var(--neon-green)] text-[var(--neon-green)]">
+                <i class="fa-solid fa-satellite-dish mr-2"></i>INITIATE_CONNECTION
+            </a>
+        </div>
+    </div>
+
+    <!-- FOTO ESTETIK (Sudah Digabung) -->
+    <div class="md:w-1/2 flex justify-center">
+        <div class="relative group">
+
+            <!-- Cyber Hologram Background -->
+            <div class="absolute inset-0 rounded-full blur-2xl opacity-70
+                        bg-[radial-gradient(circle_at_center,#00ff4177,#00ffff33,transparent_70%)]
+                        animate-pulse"></div>
+
+            <!-- Outer Ring -->
+            <div class="absolute inset-0 rounded-full border-4 border-[#00ffff55]
+                        shadow-[0_0_25px_#00ffff88,0_0_50px_#00ff4155]
+                        group-hover:shadow-[0_0_45px_#00ffffcc,0_0_90px_#00ff41aa]
+                        transition-all duration-300"></div>
+
+            <!-- Foto -->
+            <img src="IMG_7671.JPG"
+                 class="relative rounded-full object-cover w-72 h-72 md:w-96 md:h-96
+                        border-4 border-[#00ff41cc]
+                        shadow-[0_0_30px_#00ff41aa]
+                        group-hover:shadow-[0_0_55px_#00ff41ff]
+                        transition-all duration-300"
+                 alt="My Photo">
+        </div>
+    </div>
+
+</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="py-20 bg-[var(--light-bg)] border-t border-[var(--neon-green)]">
+<div class="container mx-auto max-w-7xl px-4">
+    <h2 class="text-4xl font-bold text-center text-[var(--neon-cyan)] mb-4 animate-on-scroll">
+        :: USER_PROFILE ::
+    </h2>
+
+    <p class="text-center text-gray-400 mb-12 animate-on-scroll">
+        [ STATUS ]: Online. 5 tahun pengalaman. Mengkonversi ide kompleks menjadi arsitektur digital yang stabil.
+    </p>
+
+    <div class="grid md:grid-cols-2 gap-10 box-glow bg-[var(--dark-bg)] p-8">
+
+        <div>
+            <h3 class="text-2xl mb-4 text-[var(--neon-green)] neon-glow-text border-b border-[var(--neon-cyan)]">
+                CORE_CAPABILITIES
+            </h3>
+            <ul class="text-gray-300 space-y-3">
+                <li><i class="fa-solid fa-code-branch text-[var(--neon-cyan)] mr-2"></i>React, Vue, Next.js</li>
+                <li><i class="fa-solid fa-database text-[var(--neon-cyan)] mr-2"></i>Node.js, Express, API</li>
+                <li><i class="fa-solid fa-microchip text-[var(--neon-cyan)] mr-2"></i>PostgreSQL, MongoDB</li>
+            </ul>
+        </div>
+
+        <div>
+            <h3 class="text-2xl mb-4 text-[var(--neon-green)] neon-glow-text border-b border-[var(--neon-cyan)]">
+                MISSION_CRITERIA
+            </h3>
+            <p class="text-gray-400 mb-4">
+                [ PROTOCOL ]: Kejelasan kode adalah prioritas. Skalabilitas tanpa kebocoran memori.
+            </p>
+            <a href="#work" class="text-[var(--neon-cyan)] neon-glow-text">
+                INITIATE_PORTFOLIO_VIEW →
+            </a>
+        </div>
+
+    </div>
+</div>
+</section>
+
+<!-- SERVICES -->
+<section id="layanan" class="py-20 bg-[var(--dark-bg)]">
+<div class="container mx-auto max-w-7xl px-4">
+    <h2 class="text-4xl font-bold text-center text-[var(--neon-green)] mb-4 animate-on-scroll">
+        SERVICES_AVAILABLE
+    </h2>
+    <p class="text-center text-gray-400 mb-12 animate-on-scroll">
+        Solusi digital efisien, aman, berdampak.
+    </p>
+
+    <div class="grid md:grid-cols-3 gap-8">
+
+        <div class="box-glow p-8 text-center">
+            <i class="fa-solid fa-bug-slash text-5xl text-[var(--neon-cyan)] mb-4"></i>
+            <h3 class="text-xl font-bold text-[var(--neon-green)]">FULL_STACK_BUILD</h3>
+            <p class="text-gray-400">Arsitektur server & client scalable.</p>
+        </div>
+
+        <div class="box-glow p-8 text-center">
+            <i class="fa-solid fa-terminal text-5xl text-[var(--neon-cyan)] mb-4"></i>
+            <h3 class="text-xl font-bold text-[var(--neon-green)]">INTERFACE_DECRYPT</h3>
+            <p class="text-gray-400">UI responsif & intuitif.</p>
+        </div>
+
+        <div class="box-glow p-8 text-center">
+            <i class="fa-solid fa-bolt text-5xl text-[var(--neon-cyan)] mb-4"></i>
+            <h3 class="text-xl font-bold text-[var(--neon-green)]">PERFORMANCE_INJECT</h3>
+            <p class="text-gray-400">Optimasi kecepatan A+.</p>
+        </div>
+
+    </div>
+</div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="work" class="py-20 bg-[var(--light-bg)] text-center">
+<h2 class="text-4xl font-bold text-[var(--neon-cyan)] mb-6 animate-on-scroll">
+    P0RTF0LI0_L0G
+</h2>
+<p class="text-gray-400 animate-on-scroll">[ DATA_PENDING ]: Coming soon.</p>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="py-20 text-center bg-[var(--dark-bg)]">
+<h2 class="text-4xl font-bold text-[var(--neon-green)] mb-6 animate-on-scroll">
+    ESTABLISH_CONNECTION
+</h2>
+<p class="text-gray-400 animate-on-scroll">Kirim pesan terenkripsi Anda.</p>
+<a href="mailto:fahri.dev@example.com"
+   class="px-4 py-2 border border-[var(--neon-green)] text-[var(--neon-green)] mt-4 inline-block">
+   <i class="fa-solid fa-at mr-2"></i>SEND_ENCRYPTED_EMAIL
+</a>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-[var(--light-bg)] py-8 text-center border-t border-[var(--neon-green)]">
+<div class="flex justify-center space-x-6 mb-4">
+    <a href="#" class="text-2xl text-[var(--neon-green)] hover:text-[var(--neon-cyan)]">
+        <i class="fab fa-linkedin"></i>
+    </a>
+    <a href="#" class="text-2xl text-[var(--neon-green)] hover:text-[var(--neon-cyan)]">
+        <i class="fab fa-github"></i>
+    </a>
+    <a href="#" class="text-2xl text-[var(--neon-green)] hover:text-[var(--neon-cyan)]">
+        <i class="fab fa-twitter"></i>
+    </a>
+</div>
+<p class="text-xs text-gray-600">&copy; 2025 FAHRI.SYS. ALL RIGHTS RESERVED.</p>
+</footer>
+
+<!-- Typing Text Script -->
+<script>
+const textsToType = [
+"> RUNNING_REACT_MODULES: Modern Web Apps.",
+"> INITIATING_DATA_ARCHITECTURE: Secure, Efficient.",
+"> UX_ANALYSIS: Functional Interfaces."
+];
+let textIndex=0, charIndex=0;
+const typingElement=document.querySelector(".typing-text");
+
+function type(){
+    if(charIndex < textsToType[textIndex].length){
+        typingElement.textContent += textsToType[textIndex].charAt(charIndex);
+        charIndex++; setTimeout(type, 80);
+    } else setTimeout(erase, 1500);
+}
+function erase(){
+    if(charIndex > 0){
+        typingElement.textContent = typingElement.textContent.slice(0, -1);
+        charIndex--; setTimeout(erase, 40);
+    } else {
+        textIndex = (textIndex + 1) % textsToType.length;
+        setTimeout(type, 300);
+    }
+}
+
+function setupScrollAnimations(){
+    const elements=document.querySelectorAll('.animate-on-scroll');
+    const observer=new IntersectionObserver((entries)=>{
+        entries.forEach(entry=>{
+            if(entry.isIntersecting){
+                entry.target.classList.add('is-visible');
+            }
+        });
+    },{threshold:0.1});
+    elements.forEach(el=>observer.observe(el));
+}
+
+window.onload=()=>{ type(); setupScrollAnimations(); };
+</script>
+
+</body>
+</html>
+
